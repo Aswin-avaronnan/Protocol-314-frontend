@@ -1,9 +1,11 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: 'export',      // This is the magic line for GitHub Pages
-  images: {
-    unoptimized: true,   // Required because GH Pages doesn't have an image server
-  },
-};
+import type { NextConfig } from 'next'
 
-export default nextConfig;
+const nextConfig: NextConfig = {
+  // Removed `output: 'export'` — Vercel handles SSR natively.
+  // Static export breaks Supabase Auth session refresh.
+  images: {
+    unoptimized: true,
+  },
+}
+
+export default nextConfig
